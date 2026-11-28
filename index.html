@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b6e63">
+<title>إيفرست كلينك - نسخة ديمو</title>
+<style>
+:root{
+  --teal:#0b6e63; --teal2:#0e8a7c; --mint:#e8f7f3; --gold:#c9a227;
+  --ink:#123; --muted:#6b7c82; --line:#e3eceb; --white:#fff; --danger:#c0392b;
+  --shadow:0 10px 30px rgba(11,110,99,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#f5faf9;color:var(--ink);font-family:Tahoma,Arial,"Segoe UI",sans-serif}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;background:#f5faf9}
+.topbar{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:14px 16px calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(11,110,99,.22)}
+.topbar .logo{width:42px;height:42px;border-radius:12px;background:#fff;padding:4px;object-fit:contain;flex:0 0 auto}
+.topbar h1{font-size:17px;margin:0;line-height:1.25;font-weight:700}
+.topbar small{display:block;font-size:11px;opacity:.85;font-weight:400;margin-top:2px}
+.topbar .demo{margin-inline-start:auto;font-size:10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.screen{padding:16px 16px 24px;display:none;animation:fade .2s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{position:relative;border-radius:22px;overflow:hidden;height:190px;background:#0b3b36;box-shadow:var(--shadow)}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,32,29,.88),rgba(4,32,29,.05))}
+.hero .hero-txt{position:absolute;inset-inline:18px;bottom:16px;z-index:2;color:#fff}
+.hero .hero-txt b{display:block;font-size:21px;line-height:1.3;margin-bottom:6px}
+.hero .hero-txt span{font-size:12px;opacity:.9;line-height:1.6;display:block}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.badge{background:var(--mint);color:var(--teal);font-size:11px;padding:7px 11px;border-radius:999px;font-weight:700}
+.badge.gold{background:#fff7dd;color:#8a6b00}
+.section{margin-top:20px}
+.section h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.section h2:before{content:"";width:4px;height:18px;border-radius:4px;background:var(--teal2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:right;box-shadow:var(--shadow);transition:.15s}
+.quick:active{transform:scale(.97)}
+.quick .ic{font-size:24px;display:block;margin-bottom:8px}
+.quick b{font-size:13px;display:block}
+.quick small{font-size:10px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.chip{display:inline-block;font-size:10px;padding:4px 9px;border-radius:999px;font-weight:700}
+.chip.pending{background:#fff4d6;color:#8a6100}
+.chip.paid{background:#dcf6e6;color:#14713a}
+.chip.arrived{background:#e4f0ff;color:#1b5fa8}
+.chip.done{background:#eceef0;color:#556}
+.chip.cancelled{background:#fde8e6;color:var(--danger)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--teal);color:#fff;border-radius:14px;padding:13px 16px;font-size:13px;font-weight:700;width:100%;text-align:center;box-shadow:0 8px 18px rgba(11,110,99,.18)}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--mint);color:var(--teal);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#c9a227,#e0bd4f);color:#3b2d00}
+.btn.danger{background:#fde8e6;color:var(--danger);box-shadow:none}
+.btn.sm{padding:9px 12px;font-size:11px;border-radius:11px;width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:13px;background:#fbfdfc;outline:none;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--teal2);background:#fff}
+.field textarea{min-height:80px;resize:vertical}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;transition:.15s;text-align:right;width:100%}
+.opt.sel{border-color:var(--teal2);background:var(--mint);box-shadow:0 0 0 2px rgba(14,138,124,.12)}
+.opt .oic{font-size:21px;width:30px;text-align:center;flex:0 0 auto}
+.opt b{font-size:13px;display:block}
+.opt small{font-size:10px;color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+.opt .tick{margin-inline-start:auto;color:var(--teal2);font-weight:900;opacity:0}
+.opt.sel .tick{opacity:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.date{flex:0 0 auto;min-width:74px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;text-align:center;font-size:11px}
+.date b{display:block;font-size:13px;margin-top:3px}
+.date.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.time{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 4px;font-size:11px;text-align:center}
+.time.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.steps{display:flex;gap:5px;margin-bottom:16px}
+.steps i{height:5px;flex:1;border-radius:5px;background:var(--line)}
+.steps i.on{background:var(--teal2)}
+.summary{background:var(--mint);border-radius:15px;padding:13px;font-size:12px;line-height:1.9;margin-bottom:14px}
+.summary b{color:var(--teal)}
+.booking{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:11px;box-shadow:var(--shadow)}
+.booking .bh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.booking .ref{font-size:11px;color:var(--muted)}
+.booking .title{font-size:14px;font-weight:700;margin:3px 0 7px}
+.booking .meta{font-size:11px;color:var(--muted);line-height:1.9}
+.booking .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty .big{font-size:42px;margin-bottom:10px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;text-align:center}
+.stat b{font-size:22px;color:var(--teal);display:block}
+.stat span{font-size:10px;color:var(--muted)}
+.notice{background:#fff7dd;border:1px solid #f0dfa6;color:#7a5f00;border-radius:13px;padding:11px 13px;font-size:11px;line-height:1.7;margin-bottom:14px}
+.notice.dark{background:#eef4f6;border-color:#d8e4e8;color:#46606a}
+.bottom{position:fixed;bottom:0;inset-inline:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.05)}
+.bottom button{flex:1;text-align:center;font-size:10px;color:var(--muted);padding:4px 0}
+.bottom button .bi{font-size:20px;display:block;margin-bottom:2px;filter:grayscale(.4)}
+.bottom button.on{color:var(--teal);font-weight:700}
+.bottom button.on .bi{filter:none}
+.modal{position:fixed;inset:0;background:rgba(4,28,26,.58);z-index:50;display:none;align-items:center;justify-content:center;padding:22px}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:22px;padding:22px;width:100%;max-width:380px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.3)}
+.modal .tickbig{font-size:46px;color:#159a68;margin-bottom:8px}
+.modal h3{margin:0 0 8px;font-size:17px}
+.modal p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 16px}
+.pin{font-size:24px;letter-spacing:8px;text-align:center!important;direction:ltr!important}
+a{color:var(--teal2);text-decoration:none}
+.info-line{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:12px;line-height:1.7}
+.info-line:last-child{border-bottom:0}
+.info-line .ic{width:24px;text-align:center;flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <img class="logo" src="logo.png" alt="إيفرست">
+    <div>
+      <h1>مركز إيفرست للأسنان</h1>
+      <small>6 أكتوبر · رعاية على مدار الساعة</small>
+    </div>
+    <span class="demo">DEMO</span>
+  </div>
+
+  <section class="screen active" id="screen-home"></section>
+  <section class="screen" id="screen-book"></section>
+  <section class="screen" id="screen-appointments"></section>
+  <section class="screen" id="screen-payment"></section>
+  <section class="screen" id="screen-reception"></section>
+  <section class="screen" id="screen-about"></section>
+
+  <nav class="bottom">
+    <button id="nav-home" onclick="go('home')"><span class="bi">⌂</span>الرئيسية</button>
+    <button id="nav-book" onclick="go('book')"><span class="bi">＋</span>حجز</button>
+    <button id="nav-appointments" onclick="go('appointments')"><span class="bi">▤</span>مواعيدي</button>
+    <button id="nav-payment" onclick="go('payment')"><span class="bi">◇</span>العربون</button>
+    <button id="nav-reception" onclick="go('reception')"><span class="bi">⚙</span>الاستقبال</button>
+  </nav>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modal-box"></div></div>
+
+<script>
+var CLINIC = {
+  name:'مركز إيفرست للأسنان',
+  phone:'010 32755111',
+  phoneLink:'tel:+201032755111',
+  wa:'https://wa.me/201032755111',
+  site:'https://everestdentalcenter.com',
+  maps:'https://www.google.com/maps/search/?api=1&query=Cairo+Medical+Center+14+Al+Mehwar+Al+Markazy+6+October',
+  address:'327 المحور المركزي، الحي السابع، بجوار ميدان الحصري - 6 أكتوبر',
+  deposit:200
+};
+var SERVICES=[
+  {n:'استشارة وفحص',i:'🦷',p:'من 250 جنيه'},
+  {n:'تنظيف وتلميع',i:'✨',p:'من 350 جنيه'},
+  {n:'ترميم وحشو',i:'🔧',p:'حسب الحالة'},
+  {n:'تبييض الأسنان',i:'🌟',p:'من 1200 جنيه'},
+  {n:'تقويم الأسنان',i:'🪥',p:'خطة بالتقسيط'},
+  {n:'زراعة الأسنان',i:'🦴',p:'تقييم أولًا'}
+];
+var DOCTORS=[
+  {n:'في أي طبيب متاح',s:'أقرب موعد',i:'👥'},
+  {n:'د. محمد رضا',s:'المؤسس - الموقع الرسمي',i:'👨‍⚕️'},
+  {n:'د. محمود الجوهري',s:'من تقييمات Google - تأكد من الاستقبال',i:'👨‍⚕️'},
+  {n:'د. محمود بسيوني',s:'من تقييمات Google - تأكد من الاستقبال',i:'👨‍⚕️'},
+  {n:'د. أحمد عماد',s:'من تقييمات Google - تأكد من الاستقبال',i:'👨‍⚕️'}
+];
+var TIMES=(function(){var a=[];for(var h=10;h<22;h++){a.push(String(h).padStart(2,'0')+':00');a.push(String(h).padStart(2,'0')+':30');}return a;})();
+var state={screen:'home',step:1,book:{},bookings:[],notes:[],payId:null,receptionAuth:false};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){try{if(window.Android&&Android.toast)Android.toast(m);else console.log(m)}catch(e){console.log(m)}}
+function openExternal(u){try{if(window.Android&&Android.openUrl)Android.openUrl(u);else window.open(u,'_blank')}catch(e){window.open(u,'_blank')}}
+function whatsapp(text){try{if(window.Android&&Android.sendWhatsapp)Android.sendWhatsapp(text);else openExternal(CLINIC.wa+'?text='+encodeURIComponent(text))}catch(e){}}
+function storeGet(key,fallback){
+  try{if(window.Android&&Android.load){var v=Android.load(key);return v?JSON.parse(v):fallback}}catch(e){}
+  try{var l=localStorage.getItem(key);return l?JSON.parse(l):fallback}catch(e){return fallback}
+}
+function storeSet(key,val){
+  var s=JSON.stringify(val);
+  try{if(window.Android&&Android.save){Android.save(key,s);return}}catch(e){}
+  try{localStorage.setItem(key,s)}catch(e){}
+}
+function saveAll(){storeSet('everest_bookings',state.bookings);storeSet('everest_notes',state.notes)}
+function addNote(text){state.notes.unshift({t:Date.now(),text:text});if(state.notes.length>40)state.notes=state.notes.slice(0,40);storeSet('everest_notes',state.notes)}
+function money(n){return n+' جنيه'}
+function todayKey(){var d=new Date();return dateKey(d)}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fmtDate(key){var p=key.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(d)}
+function fmtTime(ms){return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(ms))}
+function ref(){var d=new Date();return 'EV'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000)}
+function statusLabel(s){return {pending:'بانتظار العربون',paid:'مؤكد',arrived:'وصل',done:'تمت',cancelled:'ملغي'}[s]||s}
+function nextDates(){var a=[],d=new Date();for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);a.push(dateKey(x))}return a}
+
+function go(name){
+  state.screen=name;
+  ['home','book','appointments','payment','reception','about'].forEach(function(s){
+    var el=$('screen-'+s); if(el)el.classList.toggle('active',s===name);
+    var nav=$('nav-'+s); if(nav)nav.classList.toggle('on',s===name);
+  });
+  window.scrollTo(0,0); render();
+}
+function render(){
+  var map={home:renderHome,book:renderBook,appointments:renderAppointments,payment:renderPayment,reception:renderReception,about:renderAbout};
+  (map[state.screen]||renderHome)();
+}
+function modal(html){$('modal-box').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+
+function renderHome(){
+  var pending=state.bookings.filter(function(b){return b.status==='pending'}).length;
+  var paid=state.bookings.filter(function(b){return ['paid','arrived','done'].indexOf(b.status)>=0}).length;
+  $('screen-home').innerHTML=
+   '<div class="hero"><img src="hero-clinic.jpg" alt="العيادة"><div class="hero-txt"><b>ابتسامتك تبدأ من هنا</b><span>حجز، دفع عربون، ومتابعة كل مواعيدك من مكان واحد.</span></div></div>'+
+   '<div class="badge-row"><span class="badge">● مفتوحة 24/7</span><span class="badge gold">★ 5.0 / 204 تقييم</span><span class="badge">6 أكتوبر</span></div>'+
+   '<div class="notice">نسخة <b>ديمو</b> للعرض فقط: الحجز والدفع تجريبي ومحفوظ على الجهاز، من غير تحصيل حقيقي.</div>'+
+   '<h2 class="section" style="margin-top:6px">ابدأ بسرعة</h2>'+
+   '<div class="grid2">'+
+    '<button class="quick" onclick="startBooking()"><span class="ic">📅</span><b>احجز موعد</b><small>اختر الخدمة والطبيب والوقت</small></button>'+
+    '<button class="quick" onclick="go(\'appointments\')"><span class="ic">▤</span><b>مواعيدي</b><small>'+state.bookings.length+' موعد · '+pending+' بانتظار الدفع</small></button>'+
+    '<button class="quick" onclick="go(\'payment\')"><span class="ic">◇</span><b>دفع العربون</b><small>'+money(CLINIC.deposit)+' - تجريبي</small></button>'+
+    '<button class="quick" onclick="go(\'reception\')"><span class="ic">⚙</span><b>لوحة الاستقبال</b><small>تنظيم الحجوزات والحضور</small></button>'+
+   '</div>'+
+   '<div class="section"><h2>نظرة سريعة</h2><div class="statgrid">'+
+    '<div class="stat"><b>'+state.bookings.length+'</b><span>إجمالي الحجوزات</span></div>'+
+    '<div class="stat"><b>'+paid+'</b><span>مواعيد مؤكدة</span></div>'+
+   '</div></div>'+
+   '<div class="section"><h2>خدماتنا</h2><div class="grid2">'+
+   SERVICES.slice(0,4).map(function(s){return '<button class="quick" onclick="startBooking(\''+s.n+'\')"><span class="ic">'+s.i+'</span><b>'+s.n+'</b><small>'+s.p+'</small></button>'}).join('')+
+   '</div></div>'+
+   '<div class="section"><h2>تواصل معنا</h2><div class="card">'+
+    '<div class="info-line"><span class="ic">📍</span><span>'+CLINIC.address+'</span></div>'+
+    '<div class="info-line"><span class="ic">📞</span><span><a href="#" onclick="openExternal(\''+CLINIC.phoneLink+'\')">'+CLINIC.phone+'</a></span></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn sec sm" onclick="whatsapp(\'السلام عليكم، عايز احجز موعد في مركز إيفرست\')">💬 واتساب</button><button class="btn ghost sm" onclick="openExternal(\''+CLINIC.maps+'\')">🗺️ الموقع</button><button class="btn ghost sm" onclick="go(\'about\')">ℹ️ المزيد</button></div>'+
+   '</div></div>'+
+   (state.notes.length?'<div class="section"><h2>آخر التحديثات</h2><div class="card">'+state.notes.slice(0,3).map(function(n){return '<div class="muted">• '+esc(n.text)+' <span class="ltr">'+fmtTime(n.t)+'</span></div>'}).join('')+'</div></div>':'');
+}
+
+function startBooking(service){
+  state.book={service:service||'',doctor:'',date:'',time:'',name:'',phone:'',notes:''};
+  state.step=1; go('book');
+}
+function renderBook(){
+  var b=state.book,html='<div class="steps">'+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=state.step?'on':'')+'"></i>'}).join('')+'</div>';
+  if(state.step===1){
+    html+='<div class="card"><h3>١. اختار الخدمة</h3><div class="opts">'+
+      SERVICES.map(function(s){return '<button class="opt '+(b.service===s.n?'sel':'')+'" onclick="pick(\'service\',\''+s.n+'\')"><span class="oic">'+s.i+'</span><span><b>'+s.n+'</b><small>'+s.p+'</small></span><span class="tick">✓</span></button>'}).join('')+'</div></div>';
+  }else if(state.step===2){
+    html+='<div class="card"><h3>٢. اختار الطبيب</h3><div class="notice dark">الأسماء الإضافية مأخوذة من تقييمات Google، ويجب تأكيدها مع الاستقبال.</div><div class="opts">'+
+      DOCTORS.map(function(d,i){return '<button class="opt '+(b.doctor===d.n?'sel':'')+'" onclick="pick(\'doctor\','+i+')"><span class="oic">'+d.i+'</span><span><b>'+d.n+'</b><small>'+d.s+'</small></span><span class="tick">✓</span></button>'}).join('')+'</div></div>';
+  }else if(state.step===3){
+    html+='<div class="card"><h3>٣. اليوم والوقت</h3><div class="chips">'+
+      nextDates().map(function(d){return '<button class="date '+(b.date===d?'sel':'')+'" onclick="pick(\'date\',\''+d+'\')">'+new Intl.DateTimeFormat('ar-EG',{weekday:'short'}).format(new Date(d.replace(/-/g,'/')))+'<b>'+d.slice(8)+'/'+d.slice(5,7)+'</b></button>'}).join('')+'</div>'+
+      '<div style="font-size:12px;font-weight:700;margin:6px 0 10px">الأوقات المتاحة</div><div class="times">'+
+      TIMES.map(function(t){return '<button class="time '+(b.time===t?'sel':'')+'" onclick="pick(\'time\',\''+t+'\')">'+t+'</button>'}).join('')+'</div></div>';
+  }else if(state.step===4){
+    html+='<div class="card"><h3>٤. بياناتك</h3>'+
+      '<div class="field"><label>الاسم الكامل</label><input id="f-name" value="'+esc(b.name)+'" placeholder="مثال: أحمد محمد"></div>'+
+      '<div class="field"><label>رقم الهاتف (واتساب)</label><input id="f-phone" dir="ltr" value="'+esc(b.phone)+'" placeholder="01xxxxxxxxx"></div>'+
+      '<div class="field"><label>ملاحظات (اختياري)</label><textarea id="f-notes" placeholder="أي تفاصيل تساعد العيادة...">'+esc(b.notes)+'</textarea></div></div>';
+  }else{
+    html+='<div class="card"><h3>٥. تأكيد الحجز</h3><div class="summary">'+
+      '<div>الخدمة: <b>'+esc(b.service)+'</b></div>'+
+      '<div>الطبيب: <b>'+esc(b.doctor)+'</b></div>'+
+      '<div>الموعد: <b>'+fmtDate(b.date)+' - '+b.time+'</b></div>'+
+      '<div>الاسم: <b>'+esc(b.name)+'</b></div>'+
+      '<div>الهاتف: <b class="ltr">'+esc(b.phone)+'</b></div>'+
+      '<div>العربون: <b>'+money(CLINIC.deposit)+' (تجريبي)</b></div>'+
+      '</div><div class="notice">بعد التأكيد هيتعمل موعد بـ «بانتظار العربون»، وتقدر تدفع العربون تجريبيًا من شاشة الدفع.</div>'+
+      '<button class="btn" onclick="confirmBooking()">تأكيد الحجز</button></div>';
+  }
+  html+='<div class="row" style="margin-top:14px">'+
+    (state.step>1?'<button class="btn ghost sm" onclick="bookBack()">رجوع</button>':'<button class="btn ghost sm" onclick="go(\'home\')">إلغاء</button>')+
+    (state.step<5?'<button class="btn sm" onclick="bookNext()">التالي</button>':'')+
+    '</div>';
+  $('screen-book').innerHTML=html;
+}
+function pick(k,v){
+  if(k==='doctor'){state.book.doctor=DOCTORS[v].n}else{state.book[k]=v}
+  render();
+}
+function bookNext(){
+  var b=state.book;
+  if(state.step===1&&!b.service)return toast('اختار الخدمة أولًا');
+  if(state.step===2&&!b.doctor)return toast('اختار الطبيب');
+  if(state.step===3&&(!b.date||!b.time))return toast('اختار اليوم والوقت');
+  if(state.step===4){
+    b.name=($('f-name')||{}).value||''; b.phone=($('f-phone')||{}).value||''; b.notes=($('f-notes')||{}).value||'';
+    if(b.name.trim().length<3)return toast('اكتب الاسم الكامل');
+    if(!/^01\d{9}$/.test(b.phone.trim()))return toast('رقم الهاتف لازم يبدأ بـ 01 ويتكون من 11 رقم');
+    b.name=b.name.trim(); b.phone=b.phone.trim();
+  }
+  state.step=Math.min(5,state.step+1); render();
+}
+function bookBack(){state.step=Math.max(1,state.step-1);render()}
+function confirmBooking(){
+  var b=state.book;
+  var item={id:ref(),service:b.service,doctor:b.doctor,date:b.date,time:b.time,name:b.name,phone:b.phone,notes:b.notes,status:'pending',created:Date.now(),paidAt:null};
+  state.bookings.unshift(item); saveAll();
+  addNote('حجز جديد بانتظار العربون: '+item.name+' - '+item.id);
+  state.payId=item.id;
+  modal('<div class="tickbig">✓</div><h3>اتعمل الحجز</h3><p>رقم الحجز <b class="ltr">'+item.id+'</b><br>الموعد: '+fmtDate(item.date)+' - '+item.time+'<br>الحالة: بانتظار العربون</p><button class="btn" onclick="closeModal();go(\'payment\')">ادفع العربون الآن</button><button class="btn ghost" style="margin-top:8px" onclick="closeModal();go(\'appointments\')">شوف مواعيدي</button>');
+}
+
+function renderAppointments(){
+  var h='<h2 class="section" style="margin-top:4px">مواعيدي</h2>';
+  if(!state.bookings.length){
+    h+='<div class="empty"><div class="big">📅</div><b>ملقوش حجوزات بعد</b><p class="muted">ابدأ بعمل أول حجز للعيادة.</p><button class="btn" onclick="startBooking()">احجز موعد</button></div>';
+  }else{
+    h+=state.bookings.map(function(b){
+      var acts='<button class="btn sec sm" onclick="shareBooking(\''+b.id+'\')">💬 إرسال واتساب</button>';
+      if(b.status==='pending')acts+='<button class="btn gold sm" onclick="payThis(\''+b.id+'\')">◇ دفع العربون</button>';
+      if(['pending','paid'].indexOf(b.status)>=0)acts+='<button class="btn ghost sm" onclick="reschedule(\''+b.id+'\')">✎ تعديل</button>';
+      if(['pending','paid'].indexOf(b.status)>=0)acts+='<button class="btn danger sm" onclick="cancelBooking(\''+b.id+'\')">إلغاء</button>';
+      return '<div class="booking"><div class="bh"><span class="ref ltr">'+b.id+'</span><span class="chip '+b.status+'">'+statusLabel(b.status)+'</span></div>'+
+        '<div class="title">'+esc(b.service)+' · '+esc(b.doctor)+'</div>'+
+        '<div class="meta">'+fmtDate(b.date)+' - '+b.time+'<br>'+esc(b.name)+' · <span class="ltr">'+esc(b.phone)+'</span>'+(b.notes?'<br>'+esc(b.notes):'')+'</div>'+
+        '<div class="acts">'+acts+'</div></div>';
+    }).join('');
+  }
+  $('screen-appointments').innerHTML=h;
+}
+function payThis(id){state.payId=id;go('payment')}
+function cancelBooking(id){
+  var b=state.bookings.find(function(x){return x.id===id}); if(!b)return;
+  modal('<h3>إلغاء الحجز؟</h3><p>رقم الحجز <b class="ltr">'+id+'</b><br>ده إجراء تجريبي.</p><button class="btn danger" onclick="doCancel(\''+id+'\')">تأكيد الإلغاء</button><button class="btn ghost" style="margin-top:8px" onclick="closeModal()">رجوع</button>');
+}
+function doCancel(id){
+  var b=state.bookings.find(function(x){return x.id===id}); if(b){b.status='cancelled';saveAll();addNote('إلغاء حجز: '+id)}
+  closeModal();render();toast('اتلغى الحجز');
+}
+function reschedule(id){
+  var b=state.bookings.find(function(x){return x.id===id}); if(!b)return;
+  state.book={service:b.service,doctor:b.doctor,date:b.date,time:b.time,name:b.name,phone:b.phone,notes:b.notes,_edit:id};
+  state.step=3;go('book');
+}
+function shareBooking(id){
+  var b=state.bookings.find(function(x){return x.id===id}); if(!b)return;
+  var t='السلام عليكم، عايز أؤكد حجزي في مركز إيفرست للأسنان:\n'+
+        'رقم الحجز: '+b.id+'\nالخدمة: '+b.service+'\nالطبيب: '+b.doctor+'\n'+
+        'الموعد: '+fmtDate(b.date)+' - '+b.time+'\nالاسم: '+b.name+'\nالهاتف: '+b.phone+'\nالحالة: '+statusLabel(b.status);
+  whatsapp(t);
+}
+
+function renderPayment(){
+  var pending=state.bookings.filter(function(b){return b.status==='pending'});
+  var chosen=state.bookings.find(function(b){return b.id===state.payId});
+  var h='<h2 class="section" style="margin-top:4px">دفع العربون</h2>'+
+    '<div class="notice">💳 دفع <b>تجريبي</b> بقيمة '+money(CLINIC.deposit)+'. مفيش تحصيل حقيقي ومفيش بيانات بطاقة بتتبعت لأي جهة.</div>';
+  if(!pending.length&&!chosen){
+    h+='<div class="empty"><div class="big">◇</div><b>مفيش عربون مستحق</b><p class="muted">اعمل حجز أولًا، أو ادفع العربون الخاص بحجز موجود.</p><button class="btn" onclick="startBooking()">احجز موعد</button></div>';
+  }else{
+    h+='<div class="card"><h3>اختار الحجز</h3><select id="pay-select" onchange="state.payId=this.value;render()">'+
+      (chosen?'':pending.map(function(b){return '<option value="'+b.id+'">'+b.id+' - '+esc(b.name)+' - '+fmtDate(b.date)+'</option>'}).join(''))+
+      pending.map(function(b){return '<option value="'+b.id+'" '+(b.id===state.payId?'selected':'')+'>'+b.id+' - '+esc(b.name)+' - '+fmtDate(b.date)+'</option>'}).join('')+
+      '</select></div>';
+    h+='<div class="card"><h3>طريقة الدفع (تجريبي)</h3><div class="opts">'+
+      [['vodafone','📱','فودافون كاش'],['card','💳','بطاقة بنكية'],['whatsapp','💬','واتساب مع الاستقبال']].map(function(m,i){return '<button class="opt '+(state.payMethod===(i?'x':m[0])?'':'')+'" onclick="payMethod=\''+m[0]+'\';render()"><span class="oic">'+m[1]+'</span><span><b>'+m[2]+'</b><small>'+(i===2?'هتبعت تأكيد للعيادة':'تأكيد تجريبي فوري')+'</small></span><span class="tick">✓</span></button>'}).join('')+
+      '</div><div class="field" style="margin-top:14px"><label>رقم الهاتف المرتبط بالدفع (اختياري)</label><input id="pay-phone" dir="ltr" placeholder="01xxxxxxxxx"></div>'+
+      '<button class="btn gold" onclick="doPay()">تأكيد دفع '+money(CLINIC.deposit)+' (تجريبي)</button></div>';
+  }
+  $('screen-payment').innerHTML=h;
+}
+var payMethod='vodafone';
+function doPay(){
+  var b=state.bookings.find(function(x){return x.id===state.payId});
+  if(!b||b.status!=='pending')return toast('اختار حجز بانتظار الدفع');
+  b.status='paid'; b.paidAt=Date.now(); saveAll();
+  addNote('دفع عربون تجريبي: '+b.id+' - '+money(CLINIC.deposit));
+  modal('<div class="tickbig">✓</div><h3>اتأكد الدفع</h3><p>إيصال تجريبي<br><b class="ltr">'+b.id+'</b><br>'+money(CLINIC.deposit)+'<br>'+fmtDate(b.date)+' - '+b.time+'</p><button class="btn" onclick="closeModal();go(\'appointments\')">شوف الموعد</button><button class="btn ghost" style="margin-top:8px" onclick="closeModal();shareBooking(\''+b.id+'\')">إرسال الإيصال واتساب</button>');
+}
+
+function renderReception(){
+  if(!state.receptionAuth){
+    $('screen-reception').innerHTML='<div class="card" style="margin-top:10px"><h3>🔒 لوحة الاستقبال</h3><p class="muted">للعرض فقط. الرمز التجريبي: <b class="ltr">1234</b></p><div class="field"><input id="pin" class="pin" inputmode="numeric" maxlength="4" placeholder="••••"></div><button class="btn" onclick="unlock()">فتح اللوحة</button></div>';
+    return;
+  }
+  var all=state.bookings;
+  var stats=[['الكل',all.length],['بانتظار',all.filter(function(b){return b.status==='pending'}).length],['مؤكد',all.filter(function(b){return b.status==='paid'}).length],['تمت',all.filter(function(b){return b.status==='done'}).length]];
+  var h='<div class="row" style="margin-bottom:10px"><button class="btn ghost sm" onclick="state.receptionAuth=false;render()">🔒 قفل</button><button class="btn sec sm" onclick="shareReport()">💬 تقرير واتساب</button></div>'+
+    '<div class="statgrid">'+stats.map(function(s){return '<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('')+'</div>';
+  if(!all.length)h+='<div class="empty"><div class="big">▤</div><b>لا توجد حجوزات</b></div>';
+  else h+=all.slice().sort(function(a,b){return a.date.localeCompare(b.date)||a.time.localeCompare(b.time)}).map(function(b){
+    var acts='<select onchange="setStatus(\''+b.id+'\',this.value)" style="font-size:11px;padding:7px;border-radius:10px;border:1px solid var(--line);background:#fff">'+
+      ['pending','paid','arrived','done','cancelled'].map(function(s){return '<option value="'+s+'" '+(b.status===s?'selected':'')+'>'+statusLabel(s)+'</option>'}).join('')+'</select>'+
+      '<button class="btn sec sm" onclick="shareBooking(\''+b.id+'\')">واتساب</button>';
+    return '<div class="booking"><div class="bh"><span class="ref ltr">'+b.id+'</span><span class="chip '+b.status+'">'+statusLabel(b.status)+'</span></div>'+
+      '<div class="title">'+esc(b.name)+' · '+esc(b.service)+'</div>'+
+      '<div class="meta">'+fmtDate(b.date)+' - '+b.time+'<br>'+esc(b.doctor)+' · <span class="ltr">'+esc(b.phone)+'</span></div>'+
+      '<div class="acts">'+acts+'</div></div>';
+  }).join('');
+  $('screen-reception').innerHTML=h;
+}
+function unlock(){var v=($('pin')||{}).value||'';if(v.trim()==='1234'){state.receptionAuth=true;render();toast('تم فتح اللوحة')}else toast('الرمز غير صحيح')}
+function setStatus(id,s){var b=state.bookings.find(function(x){return x.id===id});if(b){b.status=s;saveAll();addNote('تحديث حالة '+id+' إلى '+statusLabel(s));render();toast('اتحدثت الحالة')}}
+function shareReport(){
+  if(!state.bookings.length)return toast('لا توجد حجوزات');
+  var t='تقرير حجوزات مركز إيفرست (ديمو):\n';
+  state.bookings.slice().sort(function(a,b){return a.date.localeCompare(b.date)}).forEach(function(b){t+='• '+b.id+' | '+b.name+' | '+fmtDate(b.date)+' '+b.time+' | '+statusLabel(b.status)+'\n'});
+  whatsapp(t);
+}
+
+function renderAbout(){
+  $('screen-about').innerHTML='<h2 class="section" style="margin-top:4px">عن التطبيق</h2>'+
+   '<div class="card"><div class="info-line"><span class="ic">🏥</span><span><b>'+CLINIC.name+'</b><br>'+CLINIC.address+'</span></div>'+
+   '<div class="info-line"><span class="ic">📞</span><span><a href="#" onclick="openExternal(\''+CLINIC.phoneLink+'\')">'+CLINIC.phone+'</a></span></div>'+
+   '<div class="info-line"><span class="ic">💬</span><span><a href="#" onclick="openExternal(\''+CLINIC.wa+'\')">واتساب العيادة</a></span></div>'+
+   '<div class="info-line"><span class="ic">🌐</span><span><a href="#" onclick="openExternal(\''+CLINIC.site+'\')">'+CLINIC.site+'</a></span></div>'+
+   '<div class="info-line"><span class="ic">🗺️</span><span><a href="#" onclick="openExternal(\''+CLINIC.maps+'\')">افتح الموقع على Google Maps</a></span></div></div>'+
+   '<div class="notice dark">هذه نسخة ديمو مجانية: البيانات بتتخزن على الجهاز فقط. الدفع مش حقيقي. قبل الاستخدام الفعلي لازم ربط التطبيق بخادم + بوابة دفع مرخّصة + تأكيد أسماء الأطباء من العيادة.</div>'+
+   '<button class="btn ghost" onclick="go(\'home\')">رجوع للرئيسية</button>';
+}
+
+state.bookings=storeGet('everest_bookings',[]);
+state.notes=storeGet('everest_notes',[]);
+if(location.protocol==='http:'||location.protocol==='https:'){
+  var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+}
+render();
+</script>
+</body>
+</html>
