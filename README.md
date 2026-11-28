@@ -17,6 +17,12 @@
 - `DEPLOY-FREE-HOSTING.md` — طرق الرفع المجاني (GitHub Pages/Releases، Cloudflare Pages، itch.io).
 - `build-apk.ps1` — إعادة بناء الـ APK من المصدر.
 
+## الروابط الدائمة (مجانية)
+
+- الموقع/PWA: https://fooox007.github.io/everest-clinic-demo/
+- صفحة الإصدار: https://github.com/FoOoX007/everest-clinic-demo/releases/tag/v1.0-demo
+- تحميل الـ APK: https://github.com/FoOoX007/everest-clinic-demo/releases/download/v1.0-demo/everest-clinic-demo.apk
+
 ## مهم قبل الاستخدام الحقيقي
 الديمو **مش نظام إنتاج**: مفيش خادم، مفيش تحصيل حقيقي، ومفيش مزامنة بين الأجهزة. قبل التفعيل للمرضى لازم:
 1. ربط الحجوزات بخادم/قاعدة بيانات.
